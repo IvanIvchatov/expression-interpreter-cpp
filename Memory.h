@@ -1,25 +1,29 @@
-#ifndef UNTITLED5_MEMORY_H
-#define UNTITLED5_MEMORY_H
+#ifndef INTERPRETER_MEMORY_H
+#define INTERPRETER_MEMORY_H
 
-#include <string>
 #include <map>
-#include <iostream>
+#include <stdexcept>
+#include <string>
 
 class Memory {
 public:
-    std::map<std::string, double> values;
-
-    double get(const std::string& name) {
-        return values[name];
+    double get(const std::string& name) const {
+        auto found = values.find(name);
+        if (found == values.end()) {
+            throw std::runtime_error("variable '" + name + "' is not defined");
+        }
+        return found->second;
     }
 
     void add(const std::string& name, double value) {
         if (values.count(name) > 0) {
-            std::cout << "Error: variable '" << name << "' already defined" << std::endl;
-            return;
+            throw std::runtime_error("variable '" + name + "' already defined");
         }
         values[name] = value;
     }
+
+private:
+    std::map<std::string, double> values;
 };
 
-#endif //UNTITLED5_MEMORY_H
+#endif //INTERPRETER_MEMORY_H
