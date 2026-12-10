@@ -1,7 +1,8 @@
-#ifndef UNTITLED5_PIECE_H
-#define UNTITLED5_PIECE_H
+#ifndef INTERPRETER_PIECE_H
+#define INTERPRETER_PIECE_H
 
 #include <string>
+#include <utility>
 
 enum class PieceType {
     NUMBER,
@@ -12,9 +13,7 @@ enum class PieceType {
     DIVIDE,
     OPEN_PAREN,
     CLOSE_PAREN,
-    OPEN_BRACKET,
-    CLOSE_BRACKET,
-    COMA,
+    COMMA,
     ASSIGN,
     END
 };
@@ -27,4 +26,4 @@ struct Piece {
         : type(type), text(std::move(text)) {}
 };
 
-#endif //UNTITLED5_PIECE_H
+#endif //INTERPRETER_PIECE_H
